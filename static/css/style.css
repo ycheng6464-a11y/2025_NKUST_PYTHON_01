@@ -1,0 +1,25 @@
+/* 手繪風背景 */
+body {
+    background-image: url('/static/images/bg.jpg'); /* 放你的手繪風圖片路徑 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* 滾動時背景固定 */
+}
+
+/* 半透明卡片，保留陰影 */
+.card {
+    background-color: rgba(255, 255, 255, 0.85); /* 85% 透明度 */
+    border-radius: 1rem; /* 圓角 */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 表單、按鈕稍微透明可融入背景 */
+.btn, .form-control {
+    background-color: rgba(255,255,255,0.9);
+}
+
+/* 避免文字太透明，保持可讀性 */
+body, .card, .btn, .form-control {
+    color: #333;
+}

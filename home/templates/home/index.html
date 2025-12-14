@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}我的上傳紀錄{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-10">
+    <h3 class="mb-3">我的上傳紀錄</h3>
+
+    {% if results %}
+      <div class="row g-3">
+        {% for r in results %}
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              {% if r.processed_image %}
+                <img src="{{ r.processed_image }}" class="card-img-top" alt="Processed">
+              {% endif %}
+              <div class="card-body">
+                <h6 class="card-title mb-1">上傳時間：{{ r.upload.upload_time.strftime("%Y-%m-%d %H:%M:%S") }}</h6>
+                <p class="small-muted mb-2">檔名：{{ r.upload.filename }}</p>
+
+                <div>
+                  {% for d in r.detections %}
+                    <span class="badge bg-info text-dark me-1 mb-1">
+                      <a href="https://www.google.com/search?q={{ d.label | urlencode }}" target="_blank" style="color:inherit; text-decoration:none;">
+                        {{ d.label }}
+                      </a>
+                    </span>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="card-footer small-muted">
+                共 {{ r.detections|length }} 顆藥丸
+                <form action="{{ url_for('home.delete_upload', upload_id=r.upload.id) }}" method="POST" style="margin:0;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('確定要刪除此上傳紀錄嗎？');">
+                   刪除
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <div class="alert alert-info">你還沒有任何上傳紀錄。請先上傳圖片。</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

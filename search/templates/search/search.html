@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">搜尋歷史紀錄</h2>
+
+    <form method="GET" action="/search">
+        <div class="input-group mb-4" style="max-width: 500px;">
+            <input type="text" class="form-control" name="q" placeholder="輸入藥品名稱..."
+                   value="{{ q }}">
+            <button class="btn btn-primary">搜尋</button>
+        </div>
+    </form>
+
+    {% if q and results|length == 0 %}
+        <p class="text-muted">沒有找到相關紀錄。</p>
+    {% endif %}
+
+    <div class="row">
+        {% for item in results %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ item.upload.image_path }}" class="card-img-top"
+                     style="object-fit: cover; height: 260px;">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.upload.filename }}</h5>
+                    <p class="card-text text-muted mb-2">
+                        上傳時間：{{ item.upload.upload_time.strftime("%Y-%m-%d %H:%M") }}
+                    </p>
+
+                    <ul class="list-group">
+                        {% for det in item.detections %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ det.predicted_label }}</span>
+                            <a class="btn btn-sm btn-outline-primary"
+                               href="https://www.google.com/search?q={{ det.predicted_label }}"
+                               target="_blank">
+                                Google 搜尋
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if item.detections[0].processed_image_path %}
+                    <a href="{{ item.detections[0].processed_image_path }}"
+                       class="btn btn-secondary mt-3" target="_blank">
+                        查看 YOLO 標記圖片
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

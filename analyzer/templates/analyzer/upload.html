@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}上傳圖片 - 藥品辨識{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-3">上傳圖片進行藥品辨識</h4>
+        <p class="small-muted">支援 JPG / PNG / BMP / WEBP。上傳後系統會自動偵測並辨識每顆藥丸。</p>
+
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label label id="file_btn" class="btn btn-outline-primary w-100">
+              從檔案選擇
+              <input type="file" id="image" name="image" accept="image/*" style="display: none;">
+            </label>
+            <span id="file_name_display" class="ms-2"></span>
+            <label id="camera_btn" class="btn btn-outline-success w-100 mt-2">
+              拍照上傳(限行動裝置)
+              <input type="file" id="image_camera" name="image_camera" accept="image/*" capture="environment" style="display: none;">
+            </label>
+            <span id="camera_file_name_display" class="ms-2"></span>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">上傳並辨識</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('home.index') }}">我的紀錄</a>
+          </div>
+        </form>
+        <script>
+        const fileBtn = document.getElementById('file_btn');
+        const fileInput = document.getElementById('image');
+        const fileDisplay = document.getElementById('file_name_display');        
+        fileInput.addEventListener('change', () => {
+            fileDisplay.textContent = fileInput.files[0] ? fileInput.files[0].name : '';
+        });
+
+        const cameraBtn = document.getElementById('camera_btn');
+        const cameraInput = document.getElementById('image_camera');
+        const cameraDisplay = document.getElementById('camera_file_name_display');        
+        cameraInput.addEventListener('change', () => {
+            if (cameraInput.files[0]) {
+                cameraDisplay.textContent = cameraInput.files[0].name || '已選擇照片';
+            }
+        });
+
+        </script>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

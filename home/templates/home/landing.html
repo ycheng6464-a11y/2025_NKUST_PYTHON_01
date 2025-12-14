@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% block title %}藥品影像辨識系統 - 首頁{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">藥品影像辨識系統</h1>
+        <p class="lead text-muted">
+            使用 AI模型協助辨識藥品影像。此系統僅供學術用途。
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📸 物件偵測功能</h5>
+                    <p class="card-text">上傳照片後，自動偵測所有藥品位置並框選。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🔍 成分比對（未來會加入）</h5>
+                    <p class="card-text">將提供資料庫比對藥品成分的功能。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">⚠️ 免責聲明</h5>
+                    <p class="card-text text-danger">
+                        此系統為實驗性質，不提供醫療建議，辨識結果可能不準確。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">登入</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-lg">註冊</a>
+    </div>
+
+
+</div>
+{% endblock %}
+

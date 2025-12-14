@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{% block title %}藥品辨識系統{% endblock %}</title>
+
+    <!-- 本地 Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+      body { padding-top: 70px; }
+      .card-img-top { object-fit: cover; height: 320px; }
+      .small-muted { font-size: 0.85rem; color: #666; }
+    </style>
+
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home.landing') }}">藥品辨識系統</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            {% if current_user.is_authenticated %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('analyzer.upload_image') }}">上傳辨識</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('search.search') }}">搜尋上傳紀錄</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('home.index') }}">我的紀錄</a></li>
+            {% endif %}
+          </ul>
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            {% if current_user.is_authenticated %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.logout') }}">登出</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">登入</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">註冊</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mt-2">
+            {% for category, msg in messages %}
+              <div class="alert alert-{{ category if category else 'info' }} alert-dismissible fade show">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-4 small-muted mt-4">
+      <div class="container">© {{ current_year if current_year else "" }} 藥品辨識系統</div>
+    </footer>
+
+    <!-- 本地 Bootstrap JS -->
+    <script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

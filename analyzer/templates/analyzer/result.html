@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}辨識結果{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">辨識後圖片</h4>
+        <p class="small-muted">下方為系統標記後的圖片（bounding boxes + 藥名）。</p>
+        <img src="{{ processed_image }}" alt="Processed" class="img-fluid rounded" />
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5>偵測到的藥丸</h5>
+        <ul class="list-group list-group-flush">
+          {% for d in detections %}
+            <li class="list-group-item d-flex justify-content-between align-items-start">
+              <div>
+                <span class="badge bg-secondary label-badge">#{{ loop.index }}</span>
+                <a href="https://www.google.com/search?q={{ d.label | urlencode }}" target="_blank" class="fw-bold">{{ d.label }}</a>
+                <div class="small-muted">bbox: {{ d.bbox }} &nbsp; • &nbsp; distance: {{ d.distance | round(4) }}</div>
+              </div>
+              <div>
+                <span class="small text-muted">Confidence: {{ ('%.3f' % (1 / (1 + 2.71828 ** (-5 * (d.distance - 0.5))))) }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <a class="btn btn-outline-primary" href="{{ url_for('analyzer.upload_image') }}">回到上傳頁</a>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h6>操作提示</h6>
+        <ul class="small-muted">
+          <li>點擊藥名可在新分頁以 Google 搜尋該藥。</li>
+          <li>若辨識結果不準，可嘗試多拍幾張不同角度的照片。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
